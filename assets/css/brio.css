@@ -1,0 +1,237 @@
+/* brio.css: the Brio theme. Load order: Bootstrap, ../assets/css/gb-base.css, this file, then custom.css.
+   Do not edit for one site: put your own colours and fonts in custom.css, which loads last. */
+
+/* B — Brio: flat and bold, built from full-width bands. Charcoal header with pill menu buttons, a deep hero band
+   with a thin headline and an offset accent frame, titles led by an accent "lead phrase", an accent feature band,
+   a jump-link rail on wide screens and a charcoal footer. */
+[data-gb-direction="b"] {
+  --gb-geo: "Avenir Next", avenir, "Segoe UI", "Helvetica Neue", sans-serif;
+  --gb-heading-font: var(--gb-geo);
+  --gb-heading-weight: 300;
+  --gb-heading-tracking: 0;
+  --gb-card-bg: light-dark(#fff, #1c2026);
+  --gb-dark: #262a31; /* header, footer and dark blocks; dark in both modes */
+  --bs-body-font-family: "Helvetica Neue", helvetica, arial, sans-serif;
+  --bs-body-font-size: .9375rem;
+  --bs-body-line-height: 1.65;
+  --bs-bg-body: light-dark(#f3f5f7, #14171b);
+  --bs-fg-body: light-dark(#434956, #c9ced6);
+  --bs-heading-color: light-dark(#1f232a, #f1f3f6);
+  --bs-bg-1: light-dark(#f8f9fa, #181b20);
+  --bs-bg-2: light-dark(#eceff2, #20242a);
+  --bs-bg-3: light-dark(#e2e6ea, #282c33);
+  --bs-fg-2: light-dark(#5d6572, #aab2be);
+  --bs-fg-3: light-dark(#5d6572, #9aa3af);
+  --bs-border-color: light-dark(#d8dde3, #2e333a);
+  --gb-control-border: light-dark(#858d99, #6b7380);
+  --bs-btn-input-bg: light-dark(#fff, #111317);
+  --bs-radius-1: 2px; --bs-radius-2: 2px; --bs-radius-3: 3px; --bs-radius-4: 3px; --bs-radius-5: 4px;
+  --bs-radius-6: 4px; --bs-radius-7: 6px; --bs-radius-8: 8px; --bs-radius-9: 10px;
+}
+
+/* Preset hooks, preset 1 (Sky). Presets at the end of this file set only --gb-link, --gb-link-dk, --gb-on-dark-link,
+   --gb-accent, --gb-acc-fg and --gb-pill; every other colour is mixed from them. Accents are bright, so their text is dark. */
+:root, [data-gb-preset="1"] { --gb-link: #0a6a9a; --gb-link-dk: #5cc4f0; --gb-on-dark-link: #4fc3f7; --gb-accent: #29abe2; --gb-acc-fg: #0b1a24; --gb-pill: #2f343c; }
+/* Also on [data-gb-preset], so a preset swatch mixes its own colours */
+[data-gb-direction="b"], [data-gb-direction="b"] [data-gb-preset] {
+  --gb-acc-bot: var(--gb-accent); --gb-acc-top: color-mix(in oklch, var(--gb-accent), white 15%);
+  --gb-acc-edge: color-mix(in oklch, var(--gb-accent), black 15%); --gb-pill-bot: var(--gb-pill); --gb-band: var(--gb-dark);
+  --gb-warm: var(--gb-accent);
+  --gb-tint: light-dark(color-mix(in oklab, var(--gb-accent) 10%, #f6f8fa), color-mix(in oklab, var(--gb-accent) 9%, #181b20));
+  --bs-primary-base: var(--gb-link);
+  --bs-primary-bg: light-dark(var(--gb-link), var(--gb-link-dk)); --bs-primary-fg: var(--bs-primary-bg); --bs-primary-focus-ring: var(--bs-primary-bg);
+  --bs-primary-fg-emphasis: light-dark(color-mix(in oklch, var(--gb-link), black 30%), color-mix(in oklch, var(--gb-link-dk), white 45%));
+  --bs-primary-bg-muted: light-dark(color-mix(in oklch, var(--gb-link) 22%, white), color-mix(in oklch, var(--gb-link-dk) 28%, #111));
+  --bs-primary-bg-subtle: light-dark(color-mix(in oklch, var(--gb-link) 9%, white), color-mix(in oklch, var(--gb-link-dk) 14%, #111));
+  --bs-primary-border: light-dark(color-mix(in oklch, var(--gb-link) 40%, white), color-mix(in oklch, var(--gb-link-dk) 45%, #111));
+  --bs-primary-contrast: light-dark(#fff, #111);
+}
+[data-gb-preset="2"]  { --gb-link: #3f6b12; --gb-link-dk: #9bd65a; --gb-on-dark-link: #a5dc66; --gb-accent: #8cc63f; --gb-acc-fg: #142008; --gb-pill: #2f3530; }
+[data-gb-preset="3"]  { --gb-link: #b0381f; --gb-link-dk: #ff8a6e; --gb-on-dark-link: #ff9a80; --gb-accent: #ff6f4f; --gb-acc-fg: #240b05; --gb-pill: #3a3030; }
+[data-gb-preset="4"]  { --gb-link: #6b3fb0; --gb-link-dk: #b99af0; --gb-on-dark-link: #c2a6f3; --gb-accent: #9b6ee0; --gb-acc-fg: #150a26; --gb-pill: #322f3d; }
+[data-gb-preset="5"]  { --gb-link: #8a5a00; --gb-link-dk: #f5b83d; --gb-on-dark-link: #f7c25a; --gb-accent: #f2a900; --gb-acc-fg: #1f1600; --gb-pill: #37342c; }
+[data-gb-preset="6"]  { --gb-link: #0f7358; --gb-link-dk: #4fd6a8; --gb-on-dark-link: #5cdcb0; --gb-accent: #2ec493; --gb-acc-fg: #04201a; --gb-pill: #2c3634; }
+[data-gb-preset="7"]  { --gb-link: #b0245c; --gb-link-dk: #ff8ab4; --gb-on-dark-link: #ff9cc0; --gb-accent: #f0508a; --gb-acc-fg: #24050f; --gb-pill: #3a2f35; }
+[data-gb-preset="8"]  { --gb-link: #3f5670; --gb-link-dk: #9fb6cf; --gb-on-dark-link: #b0c4d8; --gb-accent: #7f9bb8; --gb-acc-fg: #0d1520; --gb-pill: #30353c; }
+[data-gb-preset="9"]  { --gb-link: #7a6400; --gb-link-dk: #e6c94a; --gb-on-dark-link: #ecd264; --gb-accent: #d9b92b; --gb-acc-fg: #1c1700; --gb-pill: #36352c; }
+[data-gb-preset="10"] { --gb-link: #0a6f74; --gb-link-dk: #45d0d6; --gb-on-dark-link: #55d6dc; --gb-accent: #1fbac1; --gb-acc-fg: #04191b; --gb-pill: #2c3638; }
+
+[data-gb-direction="b"] .container { max-inline-size: 72rem; }
+
+@layer components {
+  /* Heading sizes sit in the layer, so block titles below can override them. gb-base sets the weight unlayered from
+     --gb-heading-weight, so rules here change that variable: thin from h2 up, medium for the small headings. */
+  [data-gb-direction="b"] :is(h1, .h1) { font-size: 2.5rem; }
+  [data-gb-direction="b"] :is(h2, .h2) { font-size: 1.75rem; }
+  [data-gb-direction="b"] :is(h3, h4, h5, h6, .h3, .h4, .h5, .h6) { --gb-heading-weight: 500; }
+  [data-gb-direction="b"] :is(h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6) b { font-weight: 600; }
+  [data-gb-direction="b"] .card { --bs-card-bg: var(--gb-card-bg); }
+  [data-gb-direction="b"] .list-group { --bs-list-group-bg: var(--gb-card-bg); }
+
+  /* Square badge with an icon (the shared .gb-leaf markup; square here) */
+  .gb-leaf { display: inline-grid; place-items: center; flex: none; inline-size: 2.75rem; block-size: 2.75rem; border-radius: 3px; background: var(--gb-acc-bot); color: var(--gb-acc-fg); }
+  .gb-leaf svg { inline-size: 1.25rem; block-size: 1.25rem; }
+
+  /* Utility row and header: charcoal in both modes, so their controls take the dark scheme */
+  .gb-top, .gb-head, .gb-subnav { color-scheme: dark; }
+  .gb-top { background: #1b1e23; }
+  .gb-utility { display: flex; justify-content: flex-end; align-items: center; gap: 1rem; min-block-size: 2.25rem; font-size: .75rem; color: #9aa3af; }
+  .gb-utility-link { border: 0; background: none; padding: .25rem 0; color: var(--gb-on-dark-link); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; cursor: pointer; }
+  .gb-utility-link:hover { text-decoration: underline; }
+  .gb-utility-link:focus-visible { outline: 2px solid var(--gb-on-dark-link); outline-offset: 2px; }
+  .gb-head { background: var(--gb-dark); color: #c3c9d2; }
+  .gb-head > nav { min-block-size: 4.75rem; }
+  .gb-brand svg { display: block; fill: #fff; }
+  .gb-brand .gb-brand-mark { fill: var(--gb-acc-bot); }
+  /* Menu as pill buttons; the current page is filled with the accent */
+  .gb-topnav { gap: .375rem; }
+  .gb-topnav .nav-link { padding: .5rem 1rem; border-radius: 4px; background: rgb(255 255 255 / 6%); font-size: .875rem; color: #e4e7eb; }
+  .gb-topnav .nav-link:hover { background: rgb(255 255 255 / 14%); color: #fff; }
+  .gb-topnav .nav-link[aria-current="page"] { background: var(--gb-acc-bot); color: var(--gb-acc-fg); font-weight: 600; }
+  .gb-topnav .nav-link:focus-visible { outline: 2px solid var(--gb-on-dark-link); outline-offset: 2px; }
+  .gb-search { position: relative; }
+  .gb-search .form-control { inline-size: 13rem; border-radius: 3px; padding-inline: .875rem 2.25rem; font-size: .8125rem; background: #1b1e23; border-color: #3d434c; }
+  .gb-search-go { position: absolute; inset: 0 .25rem 0 auto; margin-block: auto; display: grid; place-items: center; inline-size: 1.75rem; block-size: 1.75rem; border: 0; border-radius: 3px;
+    background: none; color: #aab2be; cursor: pointer; }
+  .gb-search-go:hover { color: var(--gb-acc-fg); background: var(--gb-acc-bot); }
+  .gb-search-go:focus-visible { outline: 2px solid var(--gb-on-dark-link); outline-offset: 1px; }
+  .gb-subnav { background: var(--gb-pill); font-size: .8125rem; border-block-start: 1px solid rgb(255 255 255 / 6%); }
+  .gb-subnav ul { justify-content: flex-end !important; }
+  .gb-subnav a, .gb-subnav .nav-link { padding: 0; color: #c3c9d2; text-decoration: none; }
+  .gb-subnav a:hover, .gb-subnav .nav-link[aria-current="page"] { color: #fff; text-decoration: underline; }
+  .gb-subnav a:focus-visible { outline: 2px solid var(--gb-on-dark-link); outline-offset: 2px; }
+
+  /* Hero: a deep band (border-image paints past the container without a scrollbar), thin white headline, picture on an offset accent block */
+  .gb-hero { color-scheme: dark; margin-block: -1.75rem 3rem; /* = main's py-8, so the band meets the header */ padding-block: 2.5rem 2rem; color: #c3c9d2;
+    background-color: var(--gb-pill); /* same colour as the band: contrast checkers do not read border-image */
+    border-image: linear-gradient(var(--gb-pill), var(--gb-pill)) fill 0 / 0 / 0 100vmax; }
+  .gb-hero .carousel-item { display: grid; gap: 2.5rem; align-items: center; padding: 1rem .75rem 1.75rem; }
+  @media (width >= 768px) { .gb-hero .carousel-item { grid-template-columns: 1.15fr 1fr; } }
+  .gb-hero-title { font: 300 clamp(2.5rem, 5.5vw, 4.25rem)/1.04 var(--gb-geo); color: #fff; margin-block-end: .75rem; }
+  .gb-hero-lead { font: 400 1.25rem/1.4 var(--gb-geo); color: var(--gb-on-dark-link); margin-block-end: 1.5rem; }
+  .gb-hero-point { display: flex; gap: 1rem; align-items: flex-start; margin-block-end: 1.5rem; }
+  .gb-hero-point b { font: 500 1.125rem var(--gb-geo); color: #fff; }
+  .gb-hero-art { inline-size: calc(100% - 1rem); block-size: auto; border-radius: 3px; box-shadow: 1rem 1rem 0 var(--gb-acc-bot); }
+  .gb-showcase-nav { display: flex; align-items: center; gap: .75rem; padding-inline: .75rem; }
+  .gb-hero .carousel { --bs-carousel-indicator-bg: #aab2be; }
+  .gb-arrow { display: grid; place-items: center; inline-size: 2.25rem; block-size: 2.25rem; border-radius: 3px; border: 1px solid rgb(255 255 255 / 20%); background: rgb(255 255 255 / 6%); color: #fff; cursor: pointer; }
+  .gb-arrow:hover { background: var(--gb-acc-bot); color: var(--gb-acc-fg); border-color: var(--gb-acc-edge); }
+  .gb-arrow:focus-visible, .gb-hero .carousel-indicators button:focus-visible { outline: 2px solid var(--gb-on-dark-link); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .gb-hero .carousel-inner { scroll-behavior: auto; } }
+
+  /* Section title led by an accent lead phrase */
+  .gb-lead-title { font-size: clamp(1.625rem, 3vw, 2.25rem); line-height: 1.25; margin-block: 0 2rem; --gb-heading-weight: 300; }
+  .gb-lead-title b { color: var(--bs-primary-fg); font-weight: 600; }
+  /* Accent band with six features, full width */
+  .gb-band-accent { background-color: var(--gb-acc-bot); margin-block: 3rem; padding-block: 3rem; color: var(--gb-acc-fg); border-image: linear-gradient(var(--gb-acc-bot), var(--gb-acc-bot)) fill 0 / 0 / 0 100vmax; }
+  .gb-band-accent .gb-lead-title, .gb-band-accent .gb-lead-title b, .gb-band-accent h3 { color: inherit; }
+  .gb-band-accent .gb-lead-title b { font-weight: 700; }
+  .gb-feature-grid { display: grid; gap: 2rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); }
+  .gb-feature-grid li { display: flex; gap: 1.125rem; }
+  .gb-band-accent .gb-leaf { inline-size: 3.25rem; block-size: 3.25rem; background: var(--gb-acc-fg); color: var(--gb-acc-bot); }
+  .gb-feature-grid .gb-leaf svg { inline-size: 1.5rem; block-size: 1.5rem; }
+  .gb-feature-grid h3 { font-size: 1.25rem; margin-block-end: .25rem; }
+  /* Jump-link rail, fixed on the right edge where the margin is wide enough (the palette button owns the left) */
+  .gb-rail { display: none; }
+  @media (width >= 1440px) {
+    .gb-rail { display: flex; flex-direction: column; align-items: flex-end; gap: .375rem; position: fixed; inset-inline-end: 4rem; inset-block-start: 50%; translate: 0 -50%; z-index: 10; }
+    .gb-rail a { padding: .5rem .875rem; border-radius: 3px; background: var(--gb-dark); color: #e4e7eb; font-size: .8125rem; text-decoration: none; box-shadow: 0 2px 6px rgb(0 0 0 / 25%); }
+    .gb-rail a:hover { background: var(--gb-acc-bot); color: var(--gb-acc-fg); }
+    .gb-rail a:focus-visible { outline: 2px solid var(--bs-primary-focus-ring); outline-offset: 2px; }
+  }
+
+  /* Blocks: .gb-panel is a flat white card (box3); .gb-box1 … .gb-box10 only set its variables. Titles carry a short accent bar. */
+  .gb-panel { position: relative; padding: 1.25rem 1.5rem 1.5rem; border-radius: 3px; border: 1px solid var(--gb-blk-line, var(--bs-border-color)); color: var(--gb-blk-fg, inherit);
+    background: var(--gb-blk-bg, var(--gb-card-bg)); box-shadow: var(--gb-blk-shadow, none); }
+  .gb-panel > :is(h1, h2, h3, .gb-block-title) { color: var(--gb-blk-head, var(--bs-heading-color)); }
+  .gb-panel > .gb-block-title { font-size: 1.5rem; padding-block-end: .75rem; margin-block-end: 1.125rem;
+    background: linear-gradient(var(--gb-blk-bar, var(--gb-acc-bot)), var(--gb-blk-bar, var(--gb-acc-bot))) left bottom / 2.5rem 3px no-repeat,
+      linear-gradient(var(--gb-blk-rule, var(--bs-border-color)), var(--gb-blk-rule, var(--bs-border-color))) left bottom / 100% 1px no-repeat; --gb-heading-weight: 300; }
+  .gb-box1 { --gb-blk-bg: var(--bs-bg-2); --gb-blk-line: transparent; }
+  .gb-box2 { --gb-blk-bg: transparent; --gb-blk-line: transparent; padding-inline: 0; }
+  .gb-box4 { color-scheme: dark; --gb-blk-bg: var(--gb-dark); --gb-blk-fg: #c3c9d2; --gb-blk-head: #fff; --gb-blk-line: #1b1e23; --gb-blk-rule: #3d434c; }
+  .gb-box4 a:not(.btn) { color: var(--gb-on-dark-link); }
+  .gb-box4 .gb-small { color: #b3bac4; }
+  .gb-box5 { --gb-blk-bg: var(--gb-tint); --gb-blk-line: color-mix(in oklab, var(--gb-accent) 35%, var(--bs-border-color)); }
+  .gb-box6 { border-style: dashed; --gb-blk-line: var(--gb-control-border); --gb-blk-bg: transparent; }
+  .gb-box7 { --gb-blk-bg: linear-gradient(var(--gb-card-bg) 40%, var(--bs-bg-3)); }
+  .gb-box8 { --gb-blk-bg: linear-gradient(var(--bs-bg-3), var(--gb-card-bg) 60%); }
+  .gb-box9 { color-scheme: dark; --gb-blk-bg: var(--gb-pill); --gb-blk-fg: #c3c9d2; --gb-blk-head: #fff; --gb-blk-line: transparent; --gb-blk-rule: rgb(255 255 255 / 15%); }
+  .gb-box9 a:not(.btn) { color: var(--gb-on-dark-link); }
+  .gb-box9 .gb-small { color: #b3bac4; }
+  .gb-box10 { --gb-blk-bg: var(--gb-acc-bot); --gb-blk-fg: var(--gb-acc-fg); --gb-blk-head: var(--gb-acc-fg); --gb-blk-line: var(--gb-acc-edge); --gb-blk-bar: var(--gb-acc-fg);
+    --gb-blk-rule: color-mix(in oklch, var(--gb-acc-fg) 30%, transparent); }
+  .gb-box10 a:not(.btn) { color: var(--gb-acc-fg); }
+  .gb-box10 .gb-small { color: inherit; }
+  .gb-box5 :is(.gb-small, code) { color: var(--bs-fg-body); }
+  :is(.gb-box4, .gb-box9, .gb-box10) code { color: inherit; }
+  .gb-hover { transition: translate .2s, box-shadow .2s; }
+  .gb-hover:hover { translate: -3px -3px; box-shadow: 3px 3px 0 var(--gb-acc-bot); }
+  @media (prefers-reduced-motion: reduce) { .gb-hover:hover { translate: none; } }
+  /* Titles: title1/2 = filled accent header, text right/left; title3/4 = the same in charcoal; title5 = centred */
+  .gb-panel:is(.gb-title1, .gb-title2, .gb-title3, .gb-title4) > .gb-block-title { margin: -1.25rem -1.5rem 1.25rem; padding: .875rem 1.5rem; background: var(--gb-acc-bot); color: var(--gb-acc-fg);
+    border-radius: 2px 2px 0 0; }
+  .gb-panel:is(.gb-title1, .gb-title3) > .gb-block-title { text-align: end; }
+  .gb-panel:is(.gb-title3, .gb-title4) > .gb-block-title { color-scheme: dark; background: var(--gb-dark); color: #fff; }
+  .gb-title5 > .gb-block-title { text-align: center; background-position: center bottom, left bottom; }
+  .gb-tile { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 1; border-radius: 3px; }
+  .gb-tiles a:hover .gb-tile, .gb-tile:hover { box-shadow: 3px 3px 0 var(--gb-acc-bot); }
+  .gb-searchbar { display: flex; gap: .5rem; }
+  .gb-searchbar .form-control { flex: 1; border-radius: 3px; }
+  /* Buttons: flat, dark, light and accent */
+  :is(.gb-btn-dark, .gb-btn-light, .gb-btn-accent) { font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: .6875rem 1.25rem; border-radius: 3px; border: 1px solid; }
+  .gb-btn-dark { background: light-dark(var(--gb-dark), #39404a); color: #fff; border-color: light-dark(var(--gb-dark), #59616d); }
+  .gb-btn-dark:hover { color: #fff; background: light-dark(#14171b, #4a525e); }
+  .gb-btn-light { background: light-dark(#fff, #262a31); color: var(--bs-heading-color); border-color: var(--gb-control-border); }
+  .gb-btn-light:hover { color: var(--bs-heading-color); background: var(--bs-bg-3); }
+  .gb-btn-accent { background: var(--gb-acc-bot); color: var(--gb-acc-fg); border-color: var(--gb-acc-bot); }
+  .gb-btn-accent:hover { background: var(--gb-acc-top); color: var(--gb-acc-fg); }
+  /* Notice with a square close button on its corner */
+  .gb-notice { position: relative; background: var(--bs-primary-bg-subtle); border: 1px solid var(--bs-primary-border); border-inline-start: 4px solid var(--gb-acc-bot); border-radius: 3px; padding: 1.25rem 1.5rem; }
+  .gb-notice > .gb-block-title { font-size: 1.375rem; --gb-heading-weight: 300; }
+  .gb-close { position: absolute; inset: -.5rem -.5rem auto auto; inline-size: 1.5rem; block-size: 1.5rem; border-radius: 3px; border: 2px solid var(--gb-card-bg); padding: 0;
+    background: var(--gb-acc-bot); cursor: pointer; }
+  /* The cross is a mask, so it takes the accent's own text colour */
+  .gb-close::before { content: ""; position: absolute; inset: 0; background: var(--gb-acc-fg);
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M5 5l6 6M11 5l-6 6' stroke='%23000' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E") center/100% no-repeat; }
+  .gb-close:focus-visible { outline: 2px solid var(--bs-primary-focus-ring); outline-offset: 2px; }
+
+  /* Footer: charcoal in both modes; the lower tier fades darker */
+  .gb-bandfoot { color-scheme: dark; font-size: .875rem; color: #c3c9d2; background: #23272d; }
+  .gb-bandfoot :is(h2, h3) { color: #fff; font-size: 1.75rem; --gb-heading-weight: 300; }
+  .gb-bandfoot :is(h2, h3) b { color: var(--gb-on-dark-link); font-weight: 600; }
+  .gb-bandfoot a:not(.btn) { color: var(--gb-on-dark-link); }
+  .gb-bandfoot ul:not(.gb-slashnav) { list-style: none; padding: 0; margin: 0 0 1.25rem; display: grid; grid-template-columns: 1fr 1fr; gap: .25rem 1rem; }
+  .gb-bandfoot .gb-contact { grid-template-columns: 1fr !important; gap: .875rem !important; }
+  .gb-contact li { display: flex; gap: .75rem; }
+  .gb-contact svg { flex: none; inline-size: 1rem; block-size: 1rem; margin-block-start: .25rem; color: #9aa3af; }
+  .gb-contact small { color: inherit; }
+  .gb-round { display: flex; gap: .375rem; }
+  .gb-round a:not(.btn) { display: grid; place-items: center; inline-size: 2.25rem; block-size: 2.25rem; border-radius: 3px; background: rgb(255 255 255 / 6%); color: #c3c9d2; border: 1px solid rgb(255 255 255 / 10%); }
+  .gb-round a:not(.btn):hover { background: var(--gb-acc-bot); color: var(--gb-acc-fg); }
+  .gb-round svg { inline-size: 1rem; block-size: 1rem; }
+  .gb-foot-low { background: linear-gradient(#1b1e23, #14171b); color: #9aa3af; border-block-start: 1px solid rgb(255 255 255 / 6%); }
+  .gb-credit { font-size: .8125rem; }
+  .gb-slashnav { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+  .gb-slashnav li + li::before { content: "/"; margin-inline: .625rem; opacity: .6; }
+  .gb-btn-top { display: inline-flex; align-items: center; gap: .375rem; font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: .5rem .875rem;
+    border-radius: 3px; background: var(--gb-acc-bot); color: var(--gb-acc-fg); border: 0; }
+  .gb-btn-top:hover { background: var(--gb-acc-top); color: var(--gb-acc-fg); }
+  .gb-bandfoot :is(a, .btn):focus-visible { outline: 2px solid var(--gb-on-dark-link); outline-offset: 2px; }
+  .gb-quote { font: italic 1.0625rem/1.5 Georgia, "Times New Roman", serif; margin: 0 0 1rem; padding-inline-start: 1rem; border-inline-start: 3px solid var(--gb-acc-bot); }
+  /* Login dialog: a flat card with an accent top edge */
+  .gb-login-dialog { padding: 0; border: 0; background: transparent; inline-size: min(22rem, calc(100vw - 2rem)); overflow: visible; box-shadow: none; }
+  .gb-login-dialog > .gb-panel { border-radius: 3px; border-block-start: 4px solid var(--gb-acc-bot); box-shadow: 0 28px 60px -12px rgb(0 0 0 / 60%); }
+  [data-gb-direction="b"] .pagination { --bs-pagination-active-bg: var(--gb-acc-bot); --bs-pagination-active-border-color: var(--gb-acc-bot); --bs-pagination-active-color: var(--gb-acc-fg); --bs-pagination-bg: var(--gb-card-bg); }
+  .gb-steps [aria-current="step"] { background: var(--gb-acc-bot); color: var(--gb-acc-fg); }
+  /* Tabs: the active tab is filled with the accent */
+  .gb-tabs > .nav-tabs { gap: .25rem; border-block-end: 3px solid var(--gb-acc-bot); }
+  .gb-tabs > .nav-tabs .nav-link { border: 0; border-radius: 3px 3px 0 0; background: var(--bs-bg-3); color: var(--bs-fg-2); padding: .625rem 1.125rem; }
+  .gb-tabs > .nav-tabs .nav-link:hover { color: var(--bs-heading-color); }
+  .gb-tabs > .nav-tabs .nav-link.active { color: var(--gb-acc-fg); background: var(--gb-acc-bot); font-weight: 600; }
+  .gb-tabs > .tab-content { padding: 1.25rem 1.5rem; }
+  /* Error page: tighter than .gb-panel, so it must follow it */
+  .gb-error { text-align: center; padding-block: 3rem; }
+  .gb-error .gb-code { font: 200 clamp(5rem, 18vw, 10rem)/1 var(--gb-geo); color: var(--bs-primary-fg); letter-spacing: -.02em; }
+  [data-gb-direction="b"] .accordion { --bs-accordion-border-radius: 3px; --bs-accordion-bg: var(--gb-card-bg); }
+}

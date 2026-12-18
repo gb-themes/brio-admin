@@ -1,0 +1,32 @@
+/* brio-admin.css: Brio Admin, the back office in the Brio look. Load order: Bootstrap, ../assets/css/gb-base.css,
+   ../brio/assets/css/brio.css (colours, blocks, buttons), ../assets/css/gb-admin.css (the shared shell), then this file.
+   It follows Brio's colour presets, because it only reuses Brio's own properties. */
+[data-gb-direction="b"] {
+  --gb-aside-bg: var(--gb-dark);
+  --gb-aside-fg: #9aa3af;
+  --gb-aside-head: #fff;
+  --gb-aside-line: #1b1e23;
+  --gb-aside-link: #e4e7eb;
+  --gb-aside-hover-fg: #fff;
+  --gb-aside-hover-bg: rgb(255 255 255 / 14%);
+  --gb-aside-on-fg: var(--gb-acc-fg);
+  --gb-aside-on-bg: var(--gb-acc-bot);
+  --gb-aside-count-bg: #fff;
+  --gb-aside-count-fg: #1b1e23;
+  --gb-topbar-bg: #1b1e23;
+  --gb-topbar-line: #111317;
+  --gb-chart-bar: light-dark(#aab3bf, #4a515b);
+  --gb-chart-now: var(--gb-acc-bot);
+}
+
+@layer components {
+  /* A flat charcoal frame: pill buttons down the side as in the site's header, thin big figures on an accent base line */
+  .gb-topbar { color-scheme: dark; color: #c3c9d2; }
+  .gb-aside-nav { gap: .375rem; }
+  .gb-aside-nav .nav-link { padding: .5625rem .875rem; border-radius: 4px; background: rgb(255 255 255 / 6%); font-size: .875rem; }
+  .gb-aside-nav .nav-link[aria-current="page"] { background: var(--gb-acc-bot); font-weight: 600; }
+  .gb-aside .gb-person { color: #fff; }
+  .gb-aside .gb-person small { color: #9aa3af; }
+  .gb-stat { border-block-end: 4px solid var(--gb-acc-bot); }
+  .gb-stat-value { font: 300 clamp(1.75rem, 7vw, 2.75rem)/1.1 var(--gb-geo); }
+}
